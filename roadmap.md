@@ -1,6 +1,6 @@
 # Circuit Class roadmap
 
-Waiting on: the user's approval of the plan before any code is written.
+User asked for the whole system: work through the phases in order.
 
 - [ ] Phase 1: design system, layout, course map
 - [ ] Phase 2: lesson and challenge player with Module 1
