@@ -177,6 +177,15 @@ export function runTests(board: BoardProfile, circuit: Circuit, code: string, te
             if (!id) return fail(`No button is connected to pin ${btnPin}.`);
             sim.setInput(id, s.press !== undefined ? 1 : 0);
           }
+          if (s.expectTone) {
+            const d = sim.pinDrive(num(s.expectTone.pin));
+            if (d.tone < s.expectTone.min || d.tone > s.expectTone.max) return fail(`${when}, pin ${s.expectTone.pin} should play a tone between ${s.expectTone.min} and ${s.expectTone.max} Hz, but ${d.tone > 0 ? `it plays ${d.tone} Hz` : "it is silent"}.`);
+          }
+          if (s.sensor) {
+            const ids = circuit.parts.filter((p) => p.type === s.sensor?.type).map((p) => p.id);
+            if (ids.length === 0) return fail(s.sensor.type === "ldr" ? "There is no light sensor (LDR) on the breadboard." : "There is no LM35 on the breadboard.");
+            for (const id of ids) sim.setInput(id, s.sensor.value);
+          }
           if (s.pot) {
             const id = findPot(board, circuit, s.pot.pin);
             if (!id) return fail(`No potentiometer is connected to pin ${s.pot.pin}.`);

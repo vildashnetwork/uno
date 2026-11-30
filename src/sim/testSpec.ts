@@ -5,6 +5,9 @@ export interface ScenarioStep {
   press?: string;
   release?: string;
   pot?: { pin: string; pos: number };
+  /** Sets every light sensor (0 dark to 1 bright) or every LM35 (degrees Celsius). */
+  sensor?: { type: "ldr" | "lm35"; value: number };
+  expectTone?: { pin: string; min: number; max: number };
   expectPin?: { pin: string; level: number };
   expectPwm?: { pin: string; min: number; max: number };
   expectSerial?: string;
