@@ -2,6 +2,8 @@ import type { BoardId } from "@/sim/boards";
 import type { Circuit } from "@/sim/circuit";
 import type { TestSpec } from "@/sim/testSpec";
 
+export type ContentStatus = "draft" | "needs_review" | "published";
+
 export type Block =
   | { t: "p"; text: string }
   | { t: "h"; text: string }
@@ -13,6 +15,13 @@ export type Block =
   | { t: "note"; text: string }
   | { t: "review"; text: string };
 
+export interface GlossaryTerm {
+  term: string;
+  meaning: string;
+  comparison?: string;
+  language: "en";
+}
+
 export interface QuizQ {
   q: string;
   options: string[];
@@ -22,6 +31,8 @@ export interface QuizQ {
 
 export interface Challenge {
   board: BoardId;
+  explanation: string;
+  example: string;
   task: string[];
   starterCode: string;
   starterCircuit: Circuit;
@@ -35,8 +46,11 @@ export type LessonKind = "read" | "challenge" | "project" | "test";
 
 export interface Lesson {
   id: string;
+  status: ContentStatus;
+  title: string;
   blocks: Block[];
   quiz: QuizQ[];
+  glossary: GlossaryTerm[];
   challenge: Challenge | null;
 }
 
@@ -45,6 +59,7 @@ export interface LessonRef {
   title: string;
   kind: LessonKind;
   minutes: number;
+  status?: ContentStatus;
 }
 
 export interface ModuleInfo {
@@ -53,6 +68,9 @@ export interface ModuleInfo {
   title: string;
   summary: string;
   lessons: LessonRef[];
-  /** Topics that are planned but not written yet. Shown as "not written yet", never as lessons. */
   planned: string[];
+  available?: boolean;
+  status?: ContentStatus;
 }
+
+export type { BoardId };
