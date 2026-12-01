@@ -1,8 +1,9 @@
-import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight, CircleCheck, TriangleAlert } from "lucide-react";
 import { useEffect } from "react";
 import { useQuery } from "@tanstack/react-query";
+import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { LessonBlocks } from "@/components/LessonBlocks";
+import { LessonVisuals } from "@/components/lesson/LessonVisuals";
 import { Quiz } from "@/components/Quiz";
 import { findLesson, loadLesson } from "@/content";
 import { completeLesson, setLast, useProgress } from "@/lib/progress";
@@ -35,15 +36,15 @@ function LessonPage() {
       <Link to="/learn" className="inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-primary"><ArrowLeft className="size-4" />Course map</Link>
       <p className="mt-2 text-sm font-semibold text-muted-foreground">Module {module.num} · {ref.kind === "test" ? "Test" : `Lesson ${index} of ${module.lessons.length}`}</p>
       <h1 className="mt-1 text-2xl font-extrabold leading-tight sm:text-3xl">{ref.title}</h1>
-      {lesson?.status === "needs_review" && <div className="mt-3 flex gap-2 rounded-xl border border-warning bg-warning/15 px-3 py-2 text-sm"><TriangleAlert className="mt-0.5 size-4 shrink-0" /><strong>Waiting for teacher review</strong></div>}
+      {lesson?.status === "needs_review" && <div className="mt-3 flex gap-2 rounded-xl border border-warning bg-warning/15 px-3 py-2 text-sm"><TriangleAlert className="mt-0.5 size-4 shrink-0"/><strong>Waiting for teacher review</strong></div>}
       <div className="mt-5">
         {isPending && <p role="status">Loading the lesson…</p>}
         {isError && <div role="alert" className="rounded-xl border p-4"><p>The lesson did not load. Check your internet connection.</p><button type="button" onClick={() => void refetch()} className="mt-3 min-h-11 rounded-lg border px-4 font-semibold">Try again</button></div>}
-        {lesson && <div className="space-y-8"><LessonBlocks blocks={lesson.blocks} />{lesson.quiz.length > 0 && <Quiz key={lessonId} questions={lesson.quiz} isTest={ref.kind === "test"} onPass={() => completeLesson(lessonId)} />}</div>}
+        {lesson && <div className="space-y-6"><LessonBlocks blocks={lesson.blocks}/><LessonVisuals lessonId={lessonId}/>{lesson.quiz.length > 0 && <Quiz key={lessonId} questions={lesson.quiz} isTest={ref.kind === "test"} onPass={() => completeLesson(lessonId)}/>}</div>}
       </div>
       <footer className="mt-8 flex flex-col gap-3 border-t pt-5 sm:flex-row sm:items-center sm:justify-between">
-        <p className={`flex items-center gap-2 font-semibold ${done ? "text-success" : "text-muted-foreground"}`}>{done && <CircleCheck className="size-5" />}{done ? "Finished" : "Answer the quick check to finish this lesson."}</p>
-        {next ? <Link to="/learn/$lessonId" params={{ lessonId: next.id }} className={`inline-flex h-12 items-center justify-center gap-2 rounded-xl px-5 font-bold ${done ? "bg-primary text-primary-foreground" : "border bg-card"}`}>Next: {next.title}<ArrowRight className="size-5" /></Link> : <Link to="/learn" className="inline-flex h-12 items-center justify-center rounded-xl border bg-card px-5 font-bold">Back to the course map</Link>}
+        <p className={`flex items-center gap-2 font-semibold ${done ? "text-success" : "text-muted-foreground"}`}>{done && <CircleCheck className="size-5"/>}{done ? "Finished" : "Answer the quick check to finish this lesson."}</p>
+        {next ? <Link to="/learn/$lessonId" params={{ lessonId: next.id }} className={`inline-flex h-12 items-center justify-center gap-2 rounded-xl px-5 font-bold ${done ? "bg-primary text-primary-foreground" : "border bg-card"}`}>Next: {next.title}<ArrowRight className="size-5"/></Link> : <Link to="/learn" className="inline-flex h-12 items-center justify-center rounded-xl border bg-card px-5 font-bold">Back to the course map</Link>}
       </footer>
     </article>
   );
