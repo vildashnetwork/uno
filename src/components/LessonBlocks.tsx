@@ -1,4 +1,4 @@
-import { Lightbulb, MessageCircleQuestion, TriangleAlert } from "lucide-react";
+import { Lightbulb, MessageCircleQuestion } from "lucide-react";
 import type { Block } from "@/content/types";
 
 export function LessonBlocks({ blocks }: { blocks: Block[] }) {
@@ -17,7 +17,9 @@ export function LessonBlocks({ blocks }: { blocks: Block[] }) {
           case "word":
             return (
               <div key={i} className="rounded-lg border-l-4 border-primary bg-secondary px-4 py-3">
-                <p className="text-xs font-bold uppercase tracking-wide text-muted-foreground">New word</p>
+                <p className="text-xs font-bold uppercase tracking-wide text-muted-foreground">
+                  New word
+                </p>
                 <p>
                   <strong>{b.word}:</strong> {b.meaning}
                 </p>
@@ -25,7 +27,10 @@ export function LessonBlocks({ blocks }: { blocks: Block[] }) {
             );
           case "like":
             return (
-              <div key={i} className="flex gap-3 rounded-lg bg-accent px-4 py-3 text-accent-foreground">
+              <div
+                key={i}
+                className="flex gap-3 rounded-lg bg-accent px-4 py-3 text-accent-foreground"
+              >
                 <Lightbulb className="mt-1 size-5 shrink-0" aria-hidden="true" />
                 <p>
                   <strong>It is like this: </strong>
@@ -43,7 +48,10 @@ export function LessonBlocks({ blocks }: { blocks: Block[] }) {
             );
           case "code":
             return (
-              <pre key={i} className="overflow-x-auto rounded-lg border bg-muted p-3 font-mono text-sm leading-6">
+              <pre
+                key={i}
+                className="overflow-x-auto rounded-lg border bg-muted p-3 font-mono text-sm leading-6"
+              >
                 <code>{b.code}</code>
               </pre>
             );
@@ -77,18 +85,16 @@ export function LessonBlocks({ blocks }: { blocks: Block[] }) {
           case "note":
             return (
               <div key={i} className="flex gap-3 rounded-lg border px-4 py-3">
-                <MessageCircleQuestion className="mt-1 size-5 shrink-0 text-primary" aria-hidden="true" />
-                <p>{b.text}</p>
-              </div>
-            );
-          case "review":
-            return (
-              <div key={i} className="flex gap-3 rounded-lg border border-warning bg-warning/20 px-4 py-3">
-                <TriangleAlert className="mt-1 size-5 shrink-0" aria-hidden="true" />
-                <p>
-                  <strong>For teacher review: </strong>
-                  {b.text}
-                </p>
+                <MessageCircleQuestion
+                  className="mt-1 size-5 shrink-0 text-primary"
+                  aria-hidden="true"
+                />
+                <div>
+                  <p className="text-xs font-bold uppercase tracking-wide text-muted-foreground">
+                    Practical note
+                  </p>
+                  <p className="mt-1">{b.text}</p>
+                </div>
               </div>
             );
         }

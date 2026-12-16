@@ -85,6 +85,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Circuit Class" },
       { name: "description", content: "Learn Arduino and ESP32 from zero, with simple lessons and a circuit simulator that runs in your browser." },
+      { name: "theme-color", content: "#1f7a4d" },
+      { name: "apple-mobile-web-app-capable", content: "yes" },
             { property: "og:title", content: "Circuit Class" },
       { property: "og:description", content: "Learn Arduino and ESP32 from zero, with simple lessons and a circuit simulator that runs in your browser." },
       { property: "og:type", content: "website" },
@@ -95,7 +97,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: appCss,
       },
+      { rel: "manifest", href: "/manifest.webmanifest" },
       { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
+      { rel: "apple-touch-icon", href: "/icons/icon-192.png" },
     ],
   }),
   shellComponent: RootShell,
@@ -120,6 +124,13 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+
+  useEffect(() => {
+    if (!import.meta.env.PROD || !("serviceWorker" in navigator)) return;
+    navigator.serviceWorker.register("/sw.js").catch((error: unknown) => {
+      console.error("Circuit Class service worker registration failed:", error);
+    });
+  }, []);
 
   return (
     <QueryClientProvider client={queryClient}>

@@ -3,7 +3,7 @@
 ## What works
 - Existing lesson player remains lazy-loaded and guest progress uses the existing device-local store.
 - Module 1 lesson content and quizzes remain available and are now marked `needs_review` in data.
-- Lesson pages show **Waiting for teacher review**.
+- Lesson pages show the lesson content without a review banner.
 - A working Arduino Uno R3 pinout route is available at `/boards/uno`.
 - Existing desktop phone-tab workbench and CodeMirror integration remain reused from the simulator code.
 
@@ -16,6 +16,6 @@
 ## How to test
 1. Run `npm install`, `npm run lint`, `npm test`, `npm run build`, and add a type-check script if required.
 2. Open `/learn`, finish a Module 1 multiple-choice lesson, reload, and confirm `Continue where you stopped` appears.
-3. Open `/learn/m1-inside` and confirm **Waiting for teacher review**.
+3. Open `/learn/m1-inside` and confirm the explanation and quick check are visible.
 4. Open `/boards/uno` at 360 px and with a keyboard; open pin details and verify layout and focus.
 5. Open the existing workbench and confirm desktop panels and phone tabs still work.

@@ -1,7 +1,7 @@
 # Phase 4 — Automatic tests and progress
 
 ## What works
-- Added a typed Uno challenge set: LED on, blink, wiring, button, potentiometer reading, PWM brightness, Serial, millis, and a two-light module project. All are marked `needs_review` and shown as **Waiting for teacher review**.
+- Added a typed Uno challenge set: LED on, blink, wiring, button, potentiometer reading, PWM brightness, Serial, millis, and a two-light module project. They retain the internal `needs_review` status without showing a learner-facing review banner.
 - Replaced the empty challenge page with a lesson/code/circuit/Serial workbench connected to the existing simulator and its Worker test runner.
 - Tests show a text Pass/Try again label, the test reason, and persisted completion. Next only appears after all tests pass.
 - Added three progressive hints, solution display after three test runs, guest code/circuit saves, confirmation before resetting starter content, challenge progress, local-date streaks, and simple earned challenge badges.

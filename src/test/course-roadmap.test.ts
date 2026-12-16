@@ -7,18 +7,14 @@ describe("course roadmap", () => {
     expect(MODULES.map((module) => module.num)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]);
   });
 
-  it("only makes reviewed, written module content available to learners", () => {
-    expect(MODULES.filter((module) => module.available).map((module) => module.id)).toEqual(["m1"]);
-    expect(MODULES.filter((module) => !module.available).every((module) => module.lessons.length === 0)).toBe(true);
+  it("makes all written curriculum modules available as a learning path", () => {
+    expect(MODULES.every((module) => module.available && module.lessons.length > 0)).toBe(true);
     expect(allLessons().every(({ module }) => module.available)).toBe(true);
   });
 
-  it("keeps roadmap-only lessons out of lesson lookup", () => {
-    expect(findLesson("m2-ohms-law")).toBeNull();
+  it("keeps written lessons in module order and unknown lessons out of lookup", () => {
+    expect(findLesson("m2-resistance-ohms-law")?.module.id).toBe("m2");
     expect(findLesson("m1-what-is")?.module.id).toBe("m1");
-  });
-
-  it("gives every unavailable module clear planned topics", () => {
-    expect(MODULES.filter((module) => !module.available).every((module) => module.planned.length > 0)).toBe(true);
+    expect(findLesson("not-a-lesson")).toBeNull();
   });
 });

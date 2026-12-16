@@ -10,12 +10,36 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as BuildRouteImport } from './routes/build'
+import { Route as BoardsUnoRouteImport } from './routes/boards.uno'
+import { Route as ChallengeIdRouteImport } from './routes/challenge.$id'
+import { Route as HelpSimulatorRouteImport } from './routes/help.simulator'
 import { Route as LearnIndexRouteImport } from './routes/learn.index'
 import { Route as LearnLessonIdRouteImport } from './routes/learn.$lessonId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BuildRoute = BuildRouteImport.update({
+  id: '/build',
+  path: '/build',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BoardsUnoRoute = BoardsUnoRouteImport.update({
+  id: '/boards/uno',
+  path: '/boards/uno',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ChallengeIdRoute = ChallengeIdRouteImport.update({
+  id: '/challenge/$id',
+  path: '/challenge/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HelpSimulatorRoute = HelpSimulatorRouteImport.update({
+  id: '/help/simulator',
+  path: '/help/simulator',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LearnIndexRoute = LearnIndexRouteImport.update({
@@ -31,30 +55,68 @@ const LearnLessonIdRoute = LearnLessonIdRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/build': typeof BuildRoute
+  '/boards/uno': typeof BoardsUnoRoute
+  '/challenge/$id': typeof ChallengeIdRoute
+  '/help/simulator': typeof HelpSimulatorRoute
   '/learn/$lessonId': typeof LearnLessonIdRoute
   '/learn/': typeof LearnIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/build': typeof BuildRoute
+  '/boards/uno': typeof BoardsUnoRoute
+  '/challenge/$id': typeof ChallengeIdRoute
+  '/help/simulator': typeof HelpSimulatorRoute
   '/learn/$lessonId': typeof LearnLessonIdRoute
   '/learn': typeof LearnIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/build': typeof BuildRoute
+  '/boards/uno': typeof BoardsUnoRoute
+  '/challenge/$id': typeof ChallengeIdRoute
+  '/help/simulator': typeof HelpSimulatorRoute
   '/learn/$lessonId': typeof LearnLessonIdRoute
   '/learn/': typeof LearnIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/learn/$lessonId' | '/learn/'
+  fullPaths:
+    | '/'
+    | '/build'
+    | '/boards/uno'
+    | '/challenge/$id'
+    | '/help/simulator'
+    | '/learn/$lessonId'
+    | '/learn/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/learn/$lessonId' | '/learn'
-  id: '__root__' | '/' | '/learn/$lessonId' | '/learn/'
+  to:
+    | '/'
+    | '/build'
+    | '/boards/uno'
+    | '/challenge/$id'
+    | '/help/simulator'
+    | '/learn/$lessonId'
+    | '/learn'
+  id:
+    | '__root__'
+    | '/'
+    | '/build'
+    | '/boards/uno'
+    | '/challenge/$id'
+    | '/help/simulator'
+    | '/learn/$lessonId'
+    | '/learn/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  BuildRoute: typeof BuildRoute
+  BoardsUnoRoute: typeof BoardsUnoRoute
+  ChallengeIdRoute: typeof ChallengeIdRoute
+  HelpSimulatorRoute: typeof HelpSimulatorRoute
   LearnLessonIdRoute: typeof LearnLessonIdRoute
   LearnIndexRoute: typeof LearnIndexRoute
 }
@@ -66,6 +128,34 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/build': {
+      id: '/build'
+      path: '/build'
+      fullPath: '/build'
+      preLoaderRoute: typeof BuildRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/boards/uno': {
+      id: '/boards/uno'
+      path: '/boards/uno'
+      fullPath: '/boards/uno'
+      preLoaderRoute: typeof BoardsUnoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/challenge/$id': {
+      id: '/challenge/$id'
+      path: '/challenge/$id'
+      fullPath: '/challenge/$id'
+      preLoaderRoute: typeof ChallengeIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/help/simulator': {
+      id: '/help/simulator'
+      path: '/help/simulator'
+      fullPath: '/help/simulator'
+      preLoaderRoute: typeof HelpSimulatorRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/learn/': {
@@ -87,6 +177,10 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  BuildRoute: BuildRoute,
+  BoardsUnoRoute: BoardsUnoRoute,
+  ChallengeIdRoute: ChallengeIdRoute,
+  HelpSimulatorRoute: HelpSimulatorRoute,
   LearnLessonIdRoute: LearnLessonIdRoute,
   LearnIndexRoute: LearnIndexRoute,
 }

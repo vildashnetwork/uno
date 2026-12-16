@@ -5,7 +5,8 @@ export const ROWS = 10;
 export const ROW_NAMES = ["a", "b", "c", "d", "e", "f", "g", "h", "i", "j"];
 export const RAILS = ["t+", "t-", "b+", "b-"] as const;
 
-export type PartType = "led" | "rgb" | "resistor" | "button" | "pot" | "buzzer" | "ldr" | "lm35" | "motor";
+export type PartType =
+  "led" | "rgb" | "resistor" | "button" | "pot" | "buzzer" | "ldr" | "lm35" | "motor";
 
 export interface Part {
   id: string;
@@ -44,7 +45,7 @@ export const PART_DEFS: Record<PartType, PartDef> = {
     ],
     value: 0,
     color: "red",
-    help: "A small light. Current must enter the long leg (+). It always needs a resistor.",
+    help: "A diode that emits light when forward-biased. Connect current to the anode (+), commonly the longer leg, and back from the cathode (-). Put a current-limiting resistor in series; this model estimates brightness and overcurrent but not heat or light output.",
   },
   rgb: {
     label: "RGB LED",
@@ -56,7 +57,7 @@ export const PART_DEFS: Record<PartType, PartDef> = {
     ],
     value: 0,
     color: "",
-    help: "Three LEDs (red, green, blue) in one case with a shared ground leg. Each colour needs a resistor.",
+    help: "Three light channels share one ground leg in this model. Each colour channel needs its own series resistor. This represents a common-cathode RGB LED; common-anode parts need different wiring and are not represented.",
   },
   resistor: {
     label: "Resistor",
@@ -66,7 +67,7 @@ export const PART_DEFS: Record<PartType, PartDef> = {
     ],
     value: 220,
     color: "",
-    help: "Slows down the current, like a narrow pipe slows water.",
+    help: "Opposes current, measured in ohms (Ω). It is not polarized, so either direction works. The simulator treats it as an ideal fixed resistance and does not model heating or power rating.",
   },
   button: {
     label: "Push button",
@@ -76,7 +77,7 @@ export const PART_DEFS: Record<PartType, PartDef> = {
     ],
     value: 0,
     color: "",
-    help: "Joins its two legs only while you press it.",
+    help: "Connects its two terminals only while pressed. Use the on-screen press control or select the part and tick Keep it pressed. Real buttons can have multiple internally paired legs; this model has one simple switch.",
   },
   pot: {
     label: "Potentiometer",
@@ -87,7 +88,7 @@ export const PART_DEFS: Record<PartType, PartDef> = {
     ],
     value: 10000,
     color: "",
-    help: "A knob. The middle leg gives a voltage between the two end legs.",
+    help: "A three-terminal adjustable resistor. Connect the two ends to different voltages; the middle wiper supplies a changing voltage. Use its slider to move the wiper in this model.",
   },
   buzzer: {
     label: "Buzzer",
@@ -97,7 +98,7 @@ export const PART_DEFS: Record<PartType, PartDef> = {
     ],
     value: 0,
     color: "",
-    help: "Makes sound when current flows. Use tone() to choose the note.",
+    help: "A simplified electrical load. tone(pin, frequency) can show the requested frequency in the model, but the simulator does not produce sound or model acoustic volume.",
   },
   ldr: {
     label: "Light sensor (LDR)",
@@ -107,7 +108,7 @@ export const PART_DEFS: Record<PartType, PartDef> = {
     ],
     value: 0,
     color: "",
-    help: "A resistor that changes with light. More light gives less resistance.",
+    help: "A light-dependent resistor (LDR) changes resistance with light. Use the Light slider to set the modeled brightness; it is not reading a camera or room light sensor.",
   },
   lm35: {
     label: "LM35 temperature sensor",
@@ -118,7 +119,7 @@ export const PART_DEFS: Record<PartType, PartDef> = {
     ],
     value: 0,
     color: "",
-    help: "Gives 10 mV for each degree Celsius. It needs at least 4 V power.",
+    help: "The LM35 model outputs about 10 mV per °C when powered correctly; this simplified model requires at least 4 V. Set its modeled temperature with the slider. It does not simulate real sensor noise or temperature response.",
   },
   motor: {
     label: "DC motor",
@@ -128,7 +129,7 @@ export const PART_DEFS: Record<PartType, PartDef> = {
     ],
     value: 0,
     color: "",
-    help: "Needs much more current than a pin can give. Never drive it straight from a pin.",
+    help: "A motor needs a suitable driver and power supply; never drive one directly from a microcontroller pin. This model is only a simple electrical load and does not simulate rotation, startup current, back-EMF, or mechanical load.",
   },
 };
 
@@ -182,7 +183,8 @@ export function netOf(node: string, board: BoardProfile): string {
     const pin = pinById(board, node.slice(1));
     if (!pin) return `X${node}`;
     if (pin.kind === "gnd") return "GND";
-    if (pin.kind === "power") return pin.volts === 5 ? "V5" : pin.volts === 3.3 ? "V33" : `P${pin.id}`;
+    if (pin.kind === "power")
+      return pin.volts === 5 ? "V5" : pin.volts === 3.3 ? "V33" : `P${pin.id}`;
     return `P${pin.id}`;
   }
   return `R${node.slice(0, 2)}`;
@@ -209,7 +211,15 @@ export function newId(prefix: string): string {
 export const EMPTY_CIRCUIT: Circuit = { parts: [], wires: [] };
 
 // Small helpers used by lesson content to describe circuits.
-export function mkPart(id: string, type: PartType, col: number, row: number, rot = 0, value?: number, color?: string): Part {
+export function mkPart(
+  id: string,
+  type: PartType,
+  col: number,
+  row: number,
+  rot = 0,
+  value?: number,
+  color?: string,
+): Part {
   const def = PART_DEFS[type];
   return { id, type, col, row, rot, value: value ?? def.value, color: color ?? def.color };
 }

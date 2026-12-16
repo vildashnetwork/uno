@@ -12,8 +12,7 @@ export type Block =
   | { t: "list"; items: string[] }
   | { t: "code"; code: string }
   | { t: "table"; head: string[]; rows: string[][] }
-  | { t: "note"; text: string }
-  | { t: "review"; text: string };
+  | { t: "note"; text: string };
 
 export interface GlossaryTerm {
   term: string;
