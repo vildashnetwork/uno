@@ -1,5 +1,6 @@
 import { Lightbulb, MessageCircleQuestion } from "lucide-react";
 import type { Block } from "@/content/types";
+import { DIAGRAMS } from "@/components/lesson/CircuitDiagrams";
 
 export function LessonBlocks({ blocks }: { blocks: Block[] }) {
   return (
@@ -97,6 +98,18 @@ export function LessonBlocks({ blocks }: { blocks: Block[] }) {
                 </div>
               </div>
             );
+          case "diagram": {
+            const Diagram = DIAGRAMS[b.kind];
+            if (!Diagram) return null;
+            return (
+              <section key={i} className="rounded-3xl border bg-card p-4 shadow-sm sm:p-5">
+                <Diagram />
+                {b.caption && (
+                  <p className="mt-2 text-sm text-center text-muted-foreground">{b.caption}</p>
+                )}
+              </section>
+            );
+          }
         }
       })}
     </div>
